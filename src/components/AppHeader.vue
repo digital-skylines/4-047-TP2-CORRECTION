@@ -1,15 +1,38 @@
 <script setup>
 import { storeToRefs } from 'pinia';
+import { RouterLink, useRouter } from 'vue-router';
 import { useBooksStore } from '@/stores/books.js';
+import { useAuthStore } from '@/stores/auth.js';
 
 const booksStore = useBooksStore();
-const { availableCount } = storeToRefs(booksStore);
+const { availableCount, selection } = storeToRefs(booksStore);
+
+const authStore = useAuthStore();
+const { isLoggedIn } = storeToRefs(authStore);
+const { logout } = authStore;
+
+const router = useRouter();
+
+function onLogout() {
+    logout();
+    router.push({ name: 'home' });
+}
 </script>
 
 <template>
     <header class="header">
         <p class="header__title">Bibliothèque</p>
+
+        <nav class="header__nav">
+            <RouterLink :to="{ name: 'home' }">Accueil</RouterLink>
+            <RouterLink :to="{ name: 'books' }">Livres</RouterLink>
+            <RouterLink :to="{ name: 'selection' }">Ma sélection ({{ selection.length }})</RouterLink>
+            <RouterLink :to="{ name: 'admin' }">Administration</RouterLink>
+        </nav>
+
         <p class="header__count">{{ availableCount }} livre(s) disponible(s)</p>
+
+        <button v-if="isLoggedIn" type="button" class="btn btn--light" @click="onLogout">Se déconnecter</button>
     </header>
 </template>
 

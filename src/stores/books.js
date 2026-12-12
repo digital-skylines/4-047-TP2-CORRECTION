@@ -11,9 +11,11 @@ export const useBooksStore = defineStore('books', () => {
         { id: 4, title: 'Madame Bovary', author: 'Gustave Flaubert', year: 1857, available: true },
         { id: 5, title: 'Le Comte de Monte-Cristo', author: 'Alexandre Dumas', year: 1844, available: false },
     ]);
+    const selection = ref([]);
 
     // Getters
     const availableCount = computed(() => books.value.filter(book => book.available).length);
+    const selectedBooks = computed(() => books.value.filter(book => selection.value.includes(book.id)));
 
     // Actions
     function toggleAvailable(id) {
@@ -21,5 +23,17 @@ export const useBooksStore = defineStore('books', () => {
         book.available = !book.available;
     }
 
-    return { books, availableCount, toggleAvailable };
+    function toggleSelection(id) {
+        if (selection.value.includes(id)) {
+            selection.value = selection.value.filter(item => item !== id);
+        } else {
+            selection.value.push(id);
+        }
+    }
+
+    function addBook(book) {
+        books.value.push({ ...book, id: Date.now(), available: true });
+    }
+
+    return { books, selection, availableCount, selectedBooks, toggleAvailable, toggleSelection, addBook };
 });

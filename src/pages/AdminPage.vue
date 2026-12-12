@@ -10,11 +10,11 @@ const year = ref("");
 const error = ref("");
 const message = ref("");
 
-function onAddBook() {
+async function onAddBook() {
     message.value = "";
 
     if (title.value !== "" && author.value !== "" && year.value !== "") {
-        booksStore.addBook({ title: title.value, author: author.value, year: year.value });
+        await booksStore.addBook({ title: title.value, author: author.value, year: year.value });
 
         error.value = "";
         message.value = "Le livre « " + title.value + " » a été ajouté.";

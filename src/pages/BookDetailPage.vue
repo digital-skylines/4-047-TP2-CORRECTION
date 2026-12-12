@@ -15,7 +15,8 @@ const isBookSelected = computed(() => booksStore.selection.includes(props.id));
 <template>
     <RouterLink :to="{ name: 'books' }" class="back-link">Retour aux livres</RouterLink>
 
-    <article v-if="book" class="book-detail">
+    <p v-if="booksStore.loading" class="muted">Chargement…</p>
+    <article v-else-if="book" class="book-detail">
         <h1>{{ book.title }}</h1>
         <p class="book-detail__meta">{{ book.author }}, {{ book.year }}</p>
         <span v-if="book.available" class="badge badge--available">Disponible</span>

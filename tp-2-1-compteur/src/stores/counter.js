@@ -17,5 +17,9 @@ export const useCounterStore = defineStore('counter', () => {
         count.value = 0;
     }
 
-    return { count, double, increment, reset };
+    function incrementBy(amount) {
+        count.value += amount;
+    }
+
+    return { count, double, increment, reset, incrementBy };
 });
